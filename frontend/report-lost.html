@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Lost Item | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main Navigation">
+      <div class="nav-container">
+        <a href="/index.html" class="brand">
+          <span class="brand-badge">CLF</span>
+          <span>Campus Lost &amp; Found</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+          Menu
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/browse.html">Browse Items</a></li>
+          <li><a href="/report-lost.html" class="active">Report Lost</a></li>
+          <li><a href="/report-found.html">Report Found</a></li>
+          <li class="auth-only hidden"><a href="/dashboard.html">Dashboard</a></li>
+          <li class="admin-only hidden"><a href="/admin.html">Admin</a></li>
+          <li class="guest-only"><a href="/login.html">Login</a></li>
+          <li class="guest-only"><a href="/register.html">Register</a></li>
+          <li class="auth-only hidden"><span class="nav-user-pill" id="navUserName"></span></li>
+          <li class="auth-only hidden"><button type="button" id="logoutBtn">Logout</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="panel form-container">
+      <h1 class="page-title">Report a Lost Item</h1>
+      <p class="page-subtitle">Fill in the details below so anyone who finds your item on campus can contact you.</p>
+
+      <div id="authNotice" class="alert alert-warning hidden">
+        You need to <a href="/login.html"><strong>sign in</strong></a> before submitting a lost item report.
+      </div>
+
+      <div id="duplicateHint" class="alert alert-info hidden"></div>
+      <div id="formAlert" class="alert hidden" role="alert"></div>
+
+      <form id="reportForm" data-report-type="Lost">
+        <div class="form-group">
+          <label for="itemName">Item Name *</label>
+          <input type="text" id="itemName" name="itemName" required maxlength="100" placeholder="e.g., Black Casio Scientific Calculator">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Item Category *</label>
+            <select id="category" name="category" required>
+              <option value="">-- Select Category --</option>
+              <option value="Electronics">Electronics</option>
+              <option value="ID Card &amp; Wallet">ID Card &amp; Wallet</option>
+              <option value="Books &amp; Stationery">Books &amp; Stationery</option>
+              <option value="Keys">Keys</option>
+              <option value="Bags &amp; Accessories">Bags &amp; Accessories</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Date Lost *</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Last Seen Location (Campus Building) *</label>
+          <select id="location" name="location" required>
+            <option value="">-- Select Campus Building --</option>
+            <option value="Main Academic Block">Main Academic Block</option>
+            <option value="Central Library">Central Library</option>
+            <option value="Computer Lab">Computer Lab</option>
+            <option value="Cafeteria">Cafeteria</option>
+            <option value="Auditorium">Auditorium</option>
+            <option value="Hostel Block">Hostel Block</option>
+            <option value="Sports Complex">Sports Complex</option>
+            <option value="Parking Area">Parking Area</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea id="description" name="description" required maxlength="600" placeholder="Include color, brand, room number, or any identifying marks..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="contactInfo">Contact Information *</label>
+          <input type="text" id="contactInfo" name="contactInfo" required maxlength="120" placeholder="e.g., student@university.edu or +91 98XXXXXXXX">
+        </div>
+
+        <div class="form-group">
+          <label for="image">Item Image (Optional)</label>
+          <input type="file" id="image" name="image" accept="image/png, image/jpeg, image/webp">
+          <p class="form-hint">Accepted formats: JPG, PNG, WEBP (max 3 MB). If omitted, a default placeholder is used.</p>
+          <div id="imagePreviewBox" class="image-preview-box hidden">
+            <img id="imagePreview" src="/images/placeholder-item.svg" alt="Item preview">
+          </div>
+        </div>
+
+        <button type="submit" id="submitReportBtn" class="btn btn-primary">Submit Lost Item Report</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Campus Lost &amp; Found Portal &mdash; Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/report.js"></script>
+</body>
+</html>

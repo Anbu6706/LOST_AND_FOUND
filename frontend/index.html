@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost &amp; Found Portal | Home</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main Navigation">
+      <div class="nav-container">
+        <a href="/index.html" class="brand">
+          <span class="brand-badge">CLF</span>
+          <span>Campus Lost &amp; Found</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+          Menu
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/index.html" class="active">Home</a></li>
+          <li><a href="/browse.html">Browse Items</a></li>
+          <li><a href="/report-lost.html">Report Lost</a></li>
+          <li><a href="/report-found.html">Report Found</a></li>
+          <li class="auth-only hidden"><a href="/dashboard.html">Dashboard</a></li>
+          <li class="admin-only hidden"><a href="/admin.html">Admin</a></li>
+          <li class="guest-only"><a href="/login.html">Login</a></li>
+          <li class="guest-only"><a href="/register.html">Register</a></li>
+          <li class="auth-only hidden"><span class="nav-user-pill" id="navUserName"></span></li>
+          <li class="auth-only hidden"><button type="button" id="logoutBtn">Logout</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="welcome-box">
+      <h1>Campus Lost &amp; Found Portal</h1>
+      <p>
+        Misplaced your ID card, laptop charger, textbook, or water bottle on campus? Or found something left behind in a classroom or cafeteria?
+        Use this portal to report lost or found belongings, search campus listings, and submit recovery claims safely.
+      </p>
+
+      <div class="welcome-actions">
+        <a href="/report-lost.html" class="btn btn-primary">Report Lost Item</a>
+        <a href="/report-found.html" class="btn btn-secondary">Report Found Item</a>
+        <a href="/browse.html" class="btn btn-secondary">Browse All Items</a>
+      </div>
+
+      <form id="homeSearchForm" class="quick-search-form" role="search">
+        <label for="homeSearchInput" class="hidden">Search items</label>
+        <input type="text" id="homeSearchInput" placeholder="Search by item name (e.g., Calculator, Wallet, Keys)...">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Recently Reported Lost Items</h2>
+        <a href="/browse.html?type=Lost">View All Lost Items &rarr;</a>
+      </div>
+      <div id="recentLostGrid" class="card-grid">
+        <p class="item-meta">Loading recent lost items...</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Recently Reported Found Items</h2>
+        <a href="/browse.html?type=Found">View All Found Items &rarr;</a>
+      </div>
+      <div id="recentFoundGrid" class="card-grid">
+        <p class="item-meta">Loading recent found items...</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>How the Portal Works</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">1</span>
+          <h3>Register &amp; Sign In</h3>
+          <p>Create an account with your university email so other students can verify and reach out to you.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">2</span>
+          <h3>Report or Search Items</h3>
+          <p>Post details and a photo of a lost or found item, or filter listings by category, building, and date.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">3</span>
+          <h3>Submit &amp; Review Claims</h3>
+          <p>Submit proof of ownership on a found item, get approved by the finder, and mark the item Recovered.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Campus Lost &amp; Found Portal &mdash; Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

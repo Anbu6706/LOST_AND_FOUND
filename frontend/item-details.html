@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main Navigation">
+      <div class="nav-container">
+        <a href="/index.html" class="brand">
+          <span class="brand-badge">CLF</span>
+          <span>Campus Lost &amp; Found</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+          Menu
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/browse.html" class="active">Browse Items</a></li>
+          <li><a href="/report-lost.html">Report Lost</a></li>
+          <li><a href="/report-found.html">Report Found</a></li>
+          <li class="auth-only hidden"><a href="/dashboard.html">Dashboard</a></li>
+          <li class="admin-only hidden"><a href="/admin.html">Admin</a></li>
+          <li class="guest-only"><a href="/login.html">Login</a></li>
+          <li class="guest-only"><a href="/register.html">Register</a></li>
+          <li class="auth-only hidden"><span class="nav-user-pill" id="navUserName"></span></li>
+          <li class="auth-only hidden"><button type="button" id="logoutBtn">Logout</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p style="margin-bottom: 14px;">
+      <a href="/browse.html">&larr; Back to Browse Items</a>
+    </p>
+
+    <div id="detailsAlert" class="alert hidden" role="alert"></div>
+
+    <div id="itemDetailsContainer" class="panel">
+      <p class="item-meta">Loading item details...</p>
+    </div>
+
+    <section id="claimSection" class="panel hidden" style="margin-top: 24px;">
+      <h2 class="page-title" style="font-size: 1.25rem;">Submit a Claim / Recovery Request</h2>
+      <p class="page-subtitle">Provide details that prove this item belongs to you (or that you found it).</p>
+
+      <div id="claimAlert" class="alert hidden" role="alert"></div>
+
+      <div id="claimLoginNotice" class="alert alert-warning hidden">
+        Please <a href="/login.html"><strong>sign in</strong></a> to submit a claim for this item.
+      </div>
+
+      <form id="claimForm" class="hidden">
+        <div class="form-group">
+          <label for="claimMessage">Message to Reporter *</label>
+          <textarea id="claimMessage" required maxlength="400" placeholder="Explain when/where you lost or found this item..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="proofDetails">Verification / Proof Details *</label>
+          <input type="text" id="proofDetails" required maxlength="250" placeholder="e.g., Sticker inside cover, last 4 digits of ID, lockscreen wallpaper">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Claim</button>
+      </form>
+    </section>
+
+    <section id="itemClaimsListSection" class="panel hidden" style="margin-top: 24px;">
+      <h2 class="page-title" style="font-size: 1.25rem;">Claims Submitted for This Item</h2>
+      <div id="itemClaimsList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Campus Lost &amp; Found Portal &mdash; Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/itemDetails.js"></script>
+</body>
+</html>

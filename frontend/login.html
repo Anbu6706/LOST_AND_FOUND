@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main Navigation">
+      <div class="nav-container">
+        <a href="/index.html" class="brand">
+          <span class="brand-badge">CLF</span>
+          <span>Campus Lost &amp; Found</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+          Menu
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/browse.html">Browse Items</a></li>
+          <li><a href="/report-lost.html">Report Lost</a></li>
+          <li><a href="/report-found.html">Report Found</a></li>
+          <li class="auth-only hidden"><a href="/dashboard.html">Dashboard</a></li>
+          <li class="admin-only hidden"><a href="/admin.html">Admin</a></li>
+          <li class="guest-only"><a href="/login.html" class="active">Login</a></li>
+          <li class="guest-only"><a href="/register.html">Register</a></li>
+          <li class="auth-only hidden"><span class="nav-user-pill" id="navUserName"></span></li>
+          <li class="auth-only hidden"><button type="button" id="logoutBtn">Logout</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="panel auth-container">
+      <h1 class="page-title">Student Login</h1>
+      <p class="page-subtitle">Sign in to report items, manage your dashboard, or submit claims.</p>
+
+      <div id="loginAlert" class="alert hidden" role="alert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="email">University Email *</label>
+          <input type="email" id="email" name="email" required placeholder="name@university.edu">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password *</label>
+          <input type="password" id="password" name="password" required minlength="6" placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+
+      <p class="form-hint" style="margin-top: 16px; text-align: center;">
+        Don&apos;t have an account? <a href="/register.html"><strong>Register here</strong></a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Campus Lost &amp; Found Portal &mdash; Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

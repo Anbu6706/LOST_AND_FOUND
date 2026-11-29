@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Items | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main Navigation">
+      <div class="nav-container">
+        <a href="/index.html" class="brand">
+          <span class="brand-badge">CLF</span>
+          <span>Campus Lost &amp; Found</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+          Menu
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/browse.html" class="active">Browse Items</a></li>
+          <li><a href="/report-lost.html">Report Lost</a></li>
+          <li><a href="/report-found.html">Report Found</a></li>
+          <li class="auth-only hidden"><a href="/dashboard.html">Dashboard</a></li>
+          <li class="admin-only hidden"><a href="/admin.html">Admin</a></li>
+          <li class="guest-only"><a href="/login.html">Login</a></li>
+          <li class="guest-only"><a href="/register.html">Register</a></li>
+          <li class="auth-only hidden"><span class="nav-user-pill" id="navUserName"></span></li>
+          <li class="auth-only hidden"><button type="button" id="logoutBtn">Logout</button></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Browse Lost &amp; Found Items</h1>
+    <p class="page-subtitle">Search by item name, filter by category, campus building, or status, and sort by date.</p>
+
+    <form id="filterForm" class="filter-bar">
+      <div>
+        <label for="searchInput">Search Keyword</label>
+        <input type="text" id="searchInput" placeholder="e.g. Earbuds, ID Card, Bottle">
+      </div>
+
+      <div>
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="ID Card &amp; Wallet">ID Card &amp; Wallet</option>
+          <option value="Books &amp; Stationery">Books &amp; Stationery</option>
+          <option value="Keys">Keys</option>
+          <option value="Bags &amp; Accessories">Bags &amp; Accessories</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="locationFilter">Campus Building</label>
+        <select id="locationFilter">
+          <option value="">All Locations</option>
+          <option value="Main Academic Block">Main Academic Block</option>
+          <option value="Central Library">Central Library</option>
+          <option value="Computer Lab">Computer Lab</option>
+          <option value="Cafeteria">Cafeteria</option>
+          <option value="Auditorium">Auditorium</option>
+          <option value="Hostel Block">Hostel Block</option>
+          <option value="Sports Complex">Sports Complex</option>
+          <option value="Parking Area">Parking Area</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="statusFilter">Type / Status</label>
+        <select id="statusFilter">
+          <option value="">All Items</option>
+          <option value="Lost">Lost</option>
+          <option value="Found">Found</option>
+          <option value="Recovered">Recovered</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="sortFilter">Sort by Date</label>
+        <select id="sortFilter">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+        </select>
+      </div>
+
+      <div class="action-group">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+      </div>
+    </form>
+
+    <div id="browseAlert" class="alert hidden" role="alert"></div>
+
+    <section id="lostSection" class="section-block">
+      <div class="section-header">
+        <h2>Lost Items (<span id="lostCount">0</span>)</h2>
+      </div>
+      <div id="lostItemsGrid" class="card-grid"></div>
+    </section>
+
+    <section id="foundSection" class="section-block">
+      <div class="section-header">
+        <h2>Found Items (<span id="foundCount">0</span>)</h2>
+      </div>
+      <div id="foundItemsGrid" class="card-grid"></div>
+    </section>
+
+    <section id="recoveredSection" class="section-block hidden">
+      <div class="section-header">
+        <h2>Recovered Items (<span id="recoveredCount">0</span>)</h2>
+      </div>
+      <div id="recoveredItemsGrid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Campus Lost &amp; Found Portal &mdash; Web Technology &amp; Internet Programming Project</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/browse.js"></script>
+</body>
+</html>

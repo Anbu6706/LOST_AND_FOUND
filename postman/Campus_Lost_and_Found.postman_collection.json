@@ -1,0 +1,526 @@
+{
+  "info": {
+    "name": "Campus Lost and Found Portal API",
+    "_postman_id": "a7f2c910-4b88-4c11-9c22-112233445566",
+    "description": "Postman v2.1 API test collection for Campus Lost and Found Portal (Sai University Web Technology Individual Project). Includes authentication, item CRUD, search/filter/sort, claims, admin stats, invalid input, and unauthorized access tests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "itemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "foundItemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "claimId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('API reports success', () => pm.expect(pm.response.json().success).to.eql(true));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Campus Lost & Found API is running.\",\n  \"environment\": \"development\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "02. Register Student (Valid)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('JWT token returned', () => pm.expect(json.token).to.be.a('string'));",
+              "if (json.token) pm.collectionVariables.set('token', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rohan Verma\",\n  \"email\": \"rohan.verma@saiuniversity.edu.in\",\n  \"password\": \"Password@123\",\n  \"confirmPassword\": \"Password@123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "register"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Registration successful.\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"user\": {\n    \"_id\": \"6749a1000000000000000001\",\n    \"name\": \"Rohan Verma\",\n    \"email\": \"rohan.verma@saiuniversity.edu.in\",\n    \"role\": \"student\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "03. Register Student (Invalid Input - Password Mismatch)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+              "pm.test('Success is false', () => pm.expect(pm.response.json().success).to.eql(false));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"invalid.test@saiuniversity.edu.in\",\n  \"password\": \"Password@123\",\n  \"confirmPassword\": \"DifferentPassword\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "register"]
+        }
+      },
+      "response": [
+        {
+          "name": "400 Bad Request",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Passwords do not match.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "04. Login Student",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('Token received', () => pm.expect(json.token).to.be.a('string'));",
+              "if (json.token) pm.collectionVariables.set('token', json.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav.sharma@saiuniversity.edu.in\",\n  \"password\": \"Password@123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Login successful.\",\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"user\": {\n    \"_id\": \"6749a1000000000000000002\",\n    \"name\": \"Aarav Sharma\",\n    \"email\": \"aarav.sharma@saiuniversity.edu.in\",\n    \"role\": \"student\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "05. Unauthorized Access Test (Create Item Without Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 401 Unauthorized', () => pm.response.to.have.status(401));",
+              "pm.test('Error message returned', () => pm.expect(pm.response.json().success).to.eql(false));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"Unauthorized Test Item\",\n  \"category\": \"Other\",\n  \"description\": \"Should be rejected\",\n  \"type\": \"Lost\",\n  \"location\": \"Central Library\",\n  \"date\": \"2026-11-29\",\n  \"contactInfo\": \"test@saiuniversity.edu.in\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items"]
+        }
+      },
+      "response": [
+        {
+          "name": "401 Unauthorized",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Access denied. No authentication token provided.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "06. Create Lost Item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('Created item has Lost status', () => pm.expect(json.data.status).to.eql('Lost'));",
+              "if (json.data && json.data._id) pm.collectionVariables.set('itemId', json.data._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"Silver MacBook USB Hub\",\n  \"category\": \"Electronics\",\n  \"description\": \"7-in-1 silver Type-C adapter left near Lab 102\",\n  \"type\": \"Lost\",\n  \"location\": \"Computer Lab\",\n  \"date\": \"2026-11-28\",\n  \"contactInfo\": \"aarav.sharma@saiuniversity.edu.in\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Lost item reported successfully.\",\n  \"data\": {\n    \"_id\": \"6749a2000000000000000010\",\n    \"itemName\": \"Silver MacBook USB Hub\",\n    \"category\": \"Electronics\",\n    \"type\": \"Lost\",\n    \"status\": \"Lost\",\n    \"location\": \"Computer Lab\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "07. Create Found Item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+              "const json = pm.response.json();",
+              "pm.test('Created item has Found status', () => pm.expect(json.data.status).to.eql('Found'));",
+              "if (json.data && json.data._id) pm.collectionVariables.set('foundItemId', json.data._id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"Blue Steel Water Bottle\",\n  \"category\": \"Other\",\n  \"description\": \"Found on third-floor bench near quiet study zone\",\n  \"type\": \"Found\",\n  \"location\": \"Central Library\",\n  \"date\": \"2026-11-28\",\n  \"contactInfo\": \"Security Desk\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Found item reported successfully.\",\n  \"data\": {\n    \"_id\": \"6749a2000000000000000011\",\n    \"itemName\": \"Blue Steel Water Bottle\",\n    \"type\": \"Found\",\n    \"status\": \"Found\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "08. Get All Items (Search, Filter & Sort)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Data is an array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/items?sort=newest",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items"],
+          "query": [
+            { "key": "sort", "value": "newest" },
+            { "key": "search", "value": "", "disabled": true },
+            { "key": "category", "value": "Electronics", "disabled": true },
+            { "key": "location", "value": "Central Library", "disabled": true },
+            { "key": "status", "value": "Lost", "disabled": true }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"count\": 12,\n  \"data\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "09. Get Individual Item by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Item ID matches', () => pm.expect(pm.response.json().data._id).to.eql(pm.collectionVariables.get('itemId')));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items", "{{itemId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10. Get Logged-In User's Items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Returns user items array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/items/user/my-items",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items", "user", "my-items"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11. Update Item Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Location updated', () => pm.expect(pm.response.json().data.location).to.eql('Main Academic Block'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemName\": \"Silver MacBook USB Hub (Updated)\",\n  \"location\": \"Main Academic Block\",\n  \"description\": \"Updated location after checking CCTV desk\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items", "{{itemId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12. Update Item Status (Mark Recovered)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Status is Recovered', () => pm.expect(pm.response.json().data.status).to.eql('Recovered'));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Recovered\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items", "{{itemId}}", "status"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13. Submit Claim (Self-Claim Validation Test or Claim on Another Item)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 201 (claim created) or 400 (if claiming own item)', () => {",
+              "  pm.expect([201, 400]).to.include(pm.response.code);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"itemId\": \"{{foundItemId}}\",\n  \"message\": \"I left my bottle on the 3rd floor desk yesterday evening.\",\n  \"proofDetails\": \"Has a small scratch near the base and a white gasket inside the lid.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/claims",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "claims"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Claim submitted successfully. The reporter will review your details.\",\n  \"data\": {\n    \"_id\": \"6749a3000000000000000020\",\n    \"status\": \"Pending\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "14. Delete Item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+              "pm.test('Deletion confirmed', () => pm.expect(pm.response.json().success).to.eql(true));"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/items/{{itemId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "items", "{{itemId}}"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
