@@ -200,7 +200,7 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"itemName\": \"Unauthorized Test Item\",\n  \"category\": \"Other\",\n  \"description\": \"Should be rejected\",\n  \"type\": \"Lost\",\n  \"location\": \"Central Library\",\n  \"date\": \"2026-11-29\",\n  \"contactInfo\": \"test@saiuniversity.edu.in\"\n}"
+          "raw": "{\n  \"itemName\": \"Unauthorized Test Item\",\n  \"category\": \"Other\",\n  \"description\": \"Should be rejected\",\n  \"type\": \"Lost\",\n  \"location\": \"AB1-Library\",\n  \"date\": \"2026-11-29\",\n  \"contactInfo\": \"test@saiuniversity.edu.in\"\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/api/items",
@@ -284,7 +284,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"itemName\": \"Blue Steel Water Bottle\",\n  \"category\": \"Other\",\n  \"description\": \"Found on third-floor bench near quiet study zone\",\n  \"type\": \"Found\",\n  \"location\": \"Central Library\",\n  \"date\": \"2026-11-28\",\n  \"contactInfo\": \"Security Desk\"\n}"
+          "raw": "{\n  \"itemName\": \"Blue Steel Water Bottle\",\n  \"category\": \"Other\",\n  \"description\": \"Found on third-floor bench near quiet study zone\",\n  \"type\": \"Found\",\n  \"location\": \"AB1-Library\",\n  \"date\": \"2026-11-28\",\n  \"contactInfo\": \"Security Desk\"\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/api/items",
@@ -327,7 +327,7 @@
             { "key": "sort", "value": "newest" },
             { "key": "search", "value": "", "disabled": true },
             { "key": "category", "value": "Electronics", "disabled": true },
-            { "key": "location", "value": "Central Library", "disabled": true },
+            { "key": "location", "value": "AB1-Library", "disabled": true },
             { "key": "status", "value": "Lost", "disabled": true }
           ]
         }
@@ -400,7 +400,7 @@
           "script": {
             "exec": [
               "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
-              "pm.test('Location updated', () => pm.expect(pm.response.json().data.location).to.eql('Main Academic Block'));"
+              "pm.test('Location updated', () => pm.expect(pm.response.json().data.location).to.eql('Whole AB1'));"
             ],
             "type": "text/javascript"
           }
@@ -414,7 +414,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"itemName\": \"Silver MacBook USB Hub (Updated)\",\n  \"location\": \"Main Academic Block\",\n  \"description\": \"Updated location after checking CCTV desk\"\n}"
+          "raw": "{\n  \"itemName\": \"Silver MacBook USB Hub (Updated)\",\n  \"location\": \"Whole AB1\",\n  \"description\": \"Updated location after checking CCTV desk\"\n}"
         },
         "url": {
           "raw": "{{baseUrl}}/api/items/{{itemId}}",

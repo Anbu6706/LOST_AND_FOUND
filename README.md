@@ -37,7 +37,7 @@ Students frequently misplace personal belongings across campus buildings (such a
 - **Home Page (`index.html`)**: Welcome overview, quick search bar, Report Lost/Found buttons, recently reported items from MongoDB, and 3-step guide.
 - **User Authentication (`register.html`, `login.html`)**: Student registration with validation, bcrypt password hashing, JWT login, and logout.
 - **Report Lost & Found Items (`report-lost.html`, `report-found.html`)**: Upload item image (optional, with fallback), select campus building, category, date, description, and contact info. Includes automatic possible-match alerts when opposite-type items exist.
-- **Browse, Search, Filter & Sort (`browse.html`)**: Separate Lost and Found item sections, keyword search, category filter, **campus-building filter**, status filter (`Lost` / `Found` / `Recovered`), and **date sorting** (`Newest First` / `Oldest First`).
+- **Browse, Search, Filter & Sort (`browse.html`)**: Separate Lost and Found item sections, keyword search, category filter, **campus-location filter** (AB1 rooms, AB2 rooms, Whole AB1/AB2, Ground, Temple), status filter (`Lost` / `Found` / `Recovered`), and **date sorting** (`Newest First` / `Oldest First`).
 - **Item Details & Claim Management (`item-details.html`)**: View full details and submit ownership/recovery claims with proof details.
 - **User Dashboard (`dashboard.html`)**: View personal reports, edit reports in a modal, delete reports, mark items as `Recovered`, approve/reject incoming claims, and track submitted claims.
 - **Admin Dashboard (`admin.html`)**: View portal statistics (users, items, recovered count, pending claims), category distribution bars, moderate all listings, and manage claims.
@@ -100,6 +100,7 @@ WEB_TECH_PROJ/
 │       ├── login.js
 │       ├── register.js
 │       ├── dashboard.js
+│       ├── locations.js          # Shared campus location options
 │       └── admin.js
 ├── postman/
 │   └── Campus_Lost_and_Found.postman_collection.json
