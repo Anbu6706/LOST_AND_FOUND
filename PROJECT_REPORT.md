@@ -5,8 +5,10 @@
 **Programme:** B.Tech Computer Science (Academic Year 2026-2027)  
 **Course:** Web Technology and Internet Programming - Individual Project  
 **Project Title:** Campus Lost and Found Portal  
+**GitHub Repository:** https://github.com/Anbu6706/LOST_AND_FOUND  
+**Deployed Application:** https://lost-and-found-umos.onrender.com
 
-> Note: Copy each section below into your prescribed Sai University project-report document format and insert your local/deployed screenshots and Postman run screenshots where marked.
+> Note: Copy each section below into your prescribed Sai University project-report document format. Screenshots and Postman evidence files are available in the `evidence/` folder of the repository.
 
 ---
 
@@ -89,12 +91,16 @@ The application follows a **3-tier client-server architecture** where a single E
 
 ## 5. Screenshots
 
-- `[Insert Screenshot 1: Home Page - Recent Lost & Found Items]`
-- `[Insert Screenshot 2: Browse Page - Search, Campus Location Filter, and Date Sort]`
-- `[Insert Screenshot 3: Report Lost / Found Item Form]`
-- `[Insert Screenshot 4: Item Details Page & Claim Submission]`
-- `[Insert Screenshot 5: User Dashboard - My Items, Edit Modal & Incoming Claims]`
-- `[Insert Screenshot 6: Admin Dashboard - Statistics & Moderation Tables]`
+All screenshots below were captured from the **deployed application** and are saved in `evidence/`:
+
+| # | File | Description |
+| :--- | :--- | :--- |
+| 1 | `evidence/01-home.png` | Home Page — Recently reported lost & found items |
+| 2 | `evidence/02-browse.png` | Browse Page — Search, campus location filter (AB1/AB2 groups), and date sort |
+| 3 | `evidence/03-report-lost.png` | Report Lost Item form with grouped location dropdown |
+| 4 | `evidence/04-item-details.png` | Item Details page with claim submission form |
+| 5 | `evidence/05-dashboard.png` | User Dashboard — My Items, edit modal, and claims |
+| 6 | `evidence/06-admin.png` | Admin Dashboard — statistics and moderation tables |
 
 ---
 
@@ -130,7 +136,29 @@ All 9 automated verification checks passed on the Express server, middleware, Mo
 | 13 | Submit Claim on Item | `POST /api/claims` | `201 Created` |
 | 14 | Delete Item | `DELETE /api/items/:id` | `200 OK` |
 
-- `[Insert Screenshot 7: Postman Collection Runner showing passing tests]`
+### 6.3 Postman / Newman Execution Evidence (Live Deployment)
+
+The collection was executed against the **live Render deployment** using Newman (the command-line Postman runner):
+
+```bash
+newman run postman/Campus_Lost_and_Found.postman_collection.json \
+  --env-var "baseUrl=https://lost-and-found-umos.onrender.com"
+```
+
+**Result: 14/14 requests executed, 27/27 assertions passed, 0 failures.**
+
+Evidence files:
+- `evidence/postman-report.html` — visual Newman HTML report (request/response details per test)
+- `evidence/postman-results.json` — full machine-readable run results
+- `evidence/07-postman-report.png` — screenshot of the HTML report (optional attachment)
+
+| Metric | Result |
+| :--- | :--- |
+| Iterations | 1 / 1 |
+| Requests | 14 / 14 |
+| Test scripts | 14 / 14 |
+| Assertions | 27 passed, 0 failed |
+| Average response time | 814 ms |
 
 ---
 
@@ -140,7 +168,8 @@ All 9 automated verification checks passed on the Express server, middleware, Mo
 2. **Version Control**: Source code tracked in Git and pushed to GitHub (`.env` excluded via `.gitignore`).
 3. **Cloud Hosting**: Deployed on **Render** using `render.yaml` (`buildCommand: npm install`, `startCommand: npm start`, `healthCheckPath: /api/health`), with production environment variables `NODE_ENV`, `MONGO_URI`, `JWT_SECRET`, and `JWT_EXPIRES_IN`.
 
-- `[Insert Screenshot 8: Live Deployed Application on Render]`
+- **Live application:** https://lost-and-found-umos.onrender.com (verified `/api/health` returns `200 OK` in production mode)
+- Deployment evidence: the six UI screenshots in `evidence/01-home.png` … `evidence/06-admin.png` were captured from this live URL.
 
 ---
 

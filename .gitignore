@@ -4,6 +4,10 @@ node_modules/
 # Environment variables
 .env
 
+# Raw Postman/Newman results contain temporary JWTs — keep local, attach manually
+evidence/postman-results.json
+evidence/postman-report.html
+
 # Uploaded item images (keep folder via .gitkeep)
 uploads/*
 !uploads/.gitkeep

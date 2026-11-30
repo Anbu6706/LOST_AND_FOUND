@@ -2,6 +2,10 @@
 
 A full-stack, database-driven **Campus Lost and Found Portal** built for the **Web Technology and Internet Programming** individual university project (Sai University, B.Tech Computer Science, Academic Year 2026–2027).
 
+**Live deployment:** https://lost-and-found-umos.onrender.com  
+**Project report:** [PROJECT_REPORT.md](PROJECT_REPORT.md)  
+**Submission evidence (screenshots + Postman results):** [evidence/](evidence/README.md)
+
 ---
 
 ## Project Description
