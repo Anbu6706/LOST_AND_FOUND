@@ -14,6 +14,11 @@
 | `05-dashboard.png` | User dashboard |
 | `06-admin.png` | Admin dashboard with statistics |
 | `07-postman-report.png` | Newman HTML report summary |
+| `diagram-architecture.png` | Three-tier system architecture |
+| `diagram-dataflow.png` | Data flow / workflow |
+| `diagram-er.png` | Database schema / ER relationships |
+
+**Filled report in the prescribed Sai University chapter format:** `Filled_Project_Report_Sai_University.docx` (project root). Replace the `[ENTER ...]` placeholders on the cover page with your name, roll number, section and faculty name, then export to PDF if required.
 
 ## Postman API testing evidence
 
